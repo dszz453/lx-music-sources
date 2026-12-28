@@ -1,0 +1,51 @@
+name: 每日测试与同步音源
+
+# 每天 01:00 UTC（北京时间 09:00）运行一次，也可手动触发。
+# 只用内置 GITHUB_TOKEN，不需要其他 secret。
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: 测试全部音源
+        # 失败时仍继续同步（if: always），但整个 job 会标记为失败，
+        # 以便在 Actions 页面看到红灯。
+        id: test
+        run: node test/test-sources.mjs
+
+      - name: 从上游同步最新音源
+        if: always()
+        run: node scripts/sync.mjs
+
+      - name: 同步后复测
+        if: always()
+        id: retest
+        run: node test/test-sources.mjs
+
+      - name: 提交并推送变更
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sources/ sources.json test/last-results.json
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+          else
+            git commit -m "chore: 每日同步上游音源 $(date -u +%Y-%m-%d)"
+            git push
+          fi

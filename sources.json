@@ -1,0 +1,155 @@
+{
+  "generated": "2026-12-28",
+  "note": "本文件由仓库维护者手工测试后写入，GitHub Actions 每日同步时只更新 synced / sha256 / size 字段，测试结果由 test/test-sources.mjs 写入 test/last-results.json。状态说明：pass = 本次测试中返回了可播放链接并经 Range 请求验证（HTTP 200/206）；unverified = 本次测试未能验证（多为本机网络环境受限：QQ / 网易接口从测试机出口缓慢或不可达，或咪咕测试曲目 ID 未经公开接口确认），不代表音源本身失效；fail = 脚本返回了明确失败或链接验证失败。",
+  "repo": "洛雪音乐音源同步（lx-music sources mirror）",
+  "sources": [
+    {
+      "author": "ql-lx-source",
+      "file": "lx-cloud.js",
+      "name": "落雪云更新音源（实测）",
+      "platforms": [
+        "kw",
+        "kg",
+        "tx",
+        "wy",
+        "mg"
+      ],
+      "sha256": "a00138d43f9369d8a09eb42903d481cdc5fb07a86a292b7831b989c87553cdc5",
+      "size": 895467,
+      "synced": "2026-12-28",
+      "test": {
+        "kg": "pass",
+        "kw": "pass",
+        "mg": "unverified",
+        "tx": "unverified",
+        "wy": "pass"
+      },
+      "testNotes": {
+        "kg": "三轮测试 2/3 通过（返回酷狗链接，Range 验证 200/206），1 次全部后端失败，结果有波动",
+        "kw": "返回酷我 FLAC 链接，Range 请求验证 200/206",
+        "mg": "咪咕测试曲目 ID 未经公开接口确认，未验证",
+        "tx": "60 秒内未返回（测试机出口访问 QQ 相关接口缓慢），未验证",
+        "wy": "返回第三方缓存 mp3 链接，Range 请求验证 200/206"
+      },
+      "testedAt": "2026-12-28",
+      "upstream": {
+        "branch": "main",
+        "rawUrl": "https://raw.githubusercontent.com/moxi5445/lx-music-cloud/main/lx-cloud.js",
+        "repo": "moxi5445/lx-music-cloud",
+        "repoUrl": "https://github.com/moxi5445/lx-music-cloud"
+      },
+      "version": "2026.12.28"
+    },
+    {
+      "author": "LX-source（子源作者：大鱼吃小鱼 / 星尘 / 本地定制 / Koneko×HYW）",
+      "file": "juhe.js",
+      "name": "多源聚合音源",
+      "platforms": [
+        "kw",
+        "kg",
+        "tx",
+        "wy",
+        "mg"
+      ],
+      "sha256": "775372aae6d2b06f037a42306728eb51ba5a373844dd301456c9aacda85c66c4",
+      "size": 819242,
+      "synced": "2026-12-28",
+      "test": {
+        "kg": "pass",
+        "kw": "pass",
+        "mg": "unverified",
+        "tx": "pass",
+        "wy": "unverified"
+      },
+      "testNotes": {
+        "kg": "返回酷狗官方 CDN 链接，Range 请求验证 200/206",
+        "kw": "返回酷我 FLAC 链接，Range 请求验证 200/206",
+        "mg": "咪咕测试曲目 ID 未经公开接口确认，未验证",
+        "tx": "三轮测试中 1 次通过（返回 QQ 链接，Range 验证 200/206），其余为 25 秒聚合超时，结果有波动；上游自检称 QQ 可用",
+        "wy": "脚本内部聚合取链 25 秒超时（测试机出口缓慢），未验证；上游自检称网易可用"
+      },
+      "testedAt": "2026-12-28",
+      "upstream": {
+        "branch": "master",
+        "rawUrl": "https://raw.githubusercontent.com/liuyunss/LX-source/master/juhe.js",
+        "repo": "liuyunss/LX-source",
+        "repoUrl": "https://github.com/liuyunss/LX-source"
+      },
+      "version": "2.0.0"
+    },
+    {
+      "author": "HYW & Koneko",
+      "file": "kh.js",
+      "name": "K×H 测试",
+      "platforms": [
+        "kw",
+        "kg",
+        "tx",
+        "wy",
+        "mg"
+      ],
+      "sha256": "5c0fd239110e4835533d7f289ad895cae2ded3917af501db0650f08f592265ea",
+      "size": 68271,
+      "synced": "2026-12-28",
+      "test": {
+        "kg": "pass",
+        "kw": "pass",
+        "mg": "unverified",
+        "tx": "unverified",
+        "wy": "unverified"
+      },
+      "testNotes": {
+        "kg": "返回酷狗官方 CDN 链接，Range 请求验证 200/206",
+        "kw": "返回酷我 FLAC 链接，Range 请求验证 200/206",
+        "mg": "咪咕测试曲目 ID 未经公开接口确认，未验证",
+        "tx": "60 秒内未返回（测试机出口缓慢），未验证；上游自检称 QQ 不可用",
+        "wy": "60 秒内未返回（测试机出口缓慢），未验证；上游自检称网易可用"
+      },
+      "testedAt": "2026-12-28",
+      "upstream": {
+        "branch": "master",
+        "rawUrl": "https://raw.githubusercontent.com/liuyunss/LX-source/master/kh.js",
+        "repo": "liuyunss/LX-source",
+        "repoUrl": "https://github.com/liuyunss/LX-source"
+      },
+      "version": "1.7.17"
+    },
+    {
+      "author": "大鱼吃小鱼",
+      "file": "fish-music.js",
+      "name": "fish_music",
+      "platforms": [
+        "kw",
+        "kg",
+        "tx",
+        "wy",
+        "mg"
+      ],
+      "sha256": "a711e152c4f28c32fd46b38839a70f476e0b669905773a90e2ce63246136af47",
+      "size": 639619,
+      "synced": "2026-12-28",
+      "test": {
+        "kg": "pass",
+        "kw": "unverified",
+        "mg": "unverified",
+        "tx": "pass",
+        "wy": "fail"
+      },
+      "testNotes": {
+        "kg": "三轮测试 2/3 通过（返回酷狗链接，Range 验证 200/206），1 次因 song hash 缺失失败，结果有波动",
+        "kw": "酷我直连接口返回「该资源因版权保护在你所在地区不可用」（测试机出口地域限制），未验证",
+        "mg": "咪咕测试曲目 ID 未经公开接口确认，未验证",
+        "tx": "三轮测试中 1 次通过（返回 QQ 链接，Range 验证 200/206），其余超时，结果有波动；上游自检称 QQ 可用",
+        "wy": "脚本内部严格跨源匹配失败，未返回可用链接"
+      },
+      "testedAt": "2026-12-28",
+      "upstream": {
+        "branch": "master",
+        "rawUrl": "https://raw.githubusercontent.com/liuyunss/LX-source/master/fish-music.js",
+        "repo": "liuyunss/LX-source",
+        "repoUrl": "https://github.com/liuyunss/LX-source"
+      },
+      "version": "1.9.0"
+    }
+  ]
+}
