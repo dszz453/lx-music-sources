@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T15:36:15.412Z",
+  "generatedAt": "2026-12-28T15:48:38.002Z",
   "summary": [
     {
       "file": "fish-music.js",
@@ -217,7 +217,7 @@
         },
         "mg": {
           "status": "FAIL",
-          "note": "handler error: 聚合取链超时(25s)"
+          "note": "handler error: 聚合取链失败: mg 全部 3 个子源均失败"
         }
       }
     },
@@ -348,11 +348,11 @@
         },
         "tx": {
           "status": "FAIL",
-          "note": "handler error: timeout 60s"
+          "note": "handler error: 所有API均失败 (v1.7.1 已尝试音质降级)"
         },
         "wy": {
           "status": "FAIL",
-          "note": "handler error: timeout 60s"
+          "note": "handler error: 所有API均失败 (v1.7.1 已尝试音质降级)"
         },
         "mg": {
           "status": "FAIL",
@@ -398,8 +398,7 @@
           "qualitys": [
             "128k",
             "320k",
-            "flac",
-            "flac24bit"
+            "flac"
           ]
         },
         "wy": {
@@ -432,20 +431,20 @@
       "loadError": null,
       "tests": {
         "kw": {
-          "status": "PASS",
-          "note": "http 206, 1024 bytes, audio/x-flac"
+          "status": "FAIL",
+          "note": "verify http 400"
         },
         "kg": {
-          "status": "FAIL",
-          "note": "handler error: all sources failed"
+          "status": "PASS",
+          "note": "http 206, 1024 bytes, audio/mpeg"
         },
         "tx": {
-          "status": "FAIL",
-          "note": "handler error: timeout 60s"
+          "status": "PASS",
+          "note": "http 206, 1024 bytes, audio/mp4"
         },
         "wy": {
           "status": "PASS",
-          "note": "http 206, 1024 bytes, audio/mpeg"
+          "note": "http 200, 107191 bytes, text/html;charset=utf8"
         },
         "mg": {
           "status": "FAIL",
