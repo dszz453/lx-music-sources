@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T08:07:20.706Z",
+  "generatedAt": "2026-12-30T07:51:18.281Z",
   "summary": [
     {
       "file": "fish-music.js",
@@ -83,7 +83,7 @@
         },
         "wy": {
           "status": "FAIL",
-          "note": "handler error: fetch failed"
+          "note": "handler error: strict cross-source match failed: no match"
         },
         "mg": {
           "status": "FAIL",
@@ -441,15 +441,15 @@
         },
         "tx": {
           "status": "PASS",
-          "note": "http 206, 1024 bytes, audio/mp4"
+          "note": "http 206, 1024 bytes, audio/mpeg"
         },
         "wy": {
           "status": "PASS",
-          "note": "http 206, 1024 bytes, audio/ogg"
+          "note": "http 206, 1024 bytes, audio/mpeg"
         },
         "mg": {
           "status": "PASS",
-          "note": "http 206, 1024 bytes, audio/ogg"
+          "note": "http 206, 1024 bytes, audio/mpeg"
         }
       }
     }
