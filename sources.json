@@ -14,9 +14,9 @@
         "wy",
         "mg"
       ],
-      "sha256": "8ca5f15c8e0d0b5ed20e14f8418257d961e0d9d88d13b2f5919e4f790242026e",
-      "size": 815805,
-      "synced": "2026-12-30",
+      "sha256": "b8907aa648046ac8079fcf552ab311e7c47f0c17c0c675fdc01457993ba3bc3e",
+      "size": 815781,
+      "synced": "2026-12-31",
       "test": {
         "kg": "pass",
         "kw": "pass",
